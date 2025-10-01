@@ -1,0 +1,1811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kigali Gadgets - Premium Electronics Store</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: 'var(--color-primary)',
+                        'primary-dark': 'var(--color-primary-dark)',
+                        'primary-light': 'var(--color-primary-light)',
+                        secondary: 'var(--color-secondary)',
+                        accent: 'var(--color-accent)',
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-in-out',
+                        'slide-up': 'slideUp 0.3s ease-out',
+                        'bounce-subtle': 'bounceSubtle 0.6s ease-in-out',
+                        'pulse-soft': 'pulseSoft 2s infinite',
+                        'scale-in': 'scaleIn 0.2s ease-out',
+                        'wiggle': 'wiggle 1s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(10px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' }
+                        },
+                        slideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' }
+                        },
+                        bounceSubtle: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-5px)' }
+                        },
+                        pulseSoft: {
+                            '0%, 100%': { opacity: '1' },
+                            '50%': { opacity: '0.8' }
+                        },
+                        scaleIn: {
+                            '0%': { transform: 'scale(0.95)', opacity: '0' },
+                            '100%': { transform: 'scale(1)', opacity: '1' }
+                        },
+                        wiggle: {
+                            '0%, 100%': { transform: 'rotate(-3deg)' },
+                            '50%': { transform: 'rotate(3deg)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --color-primary: #5D5CDE;
+            --color-primary-dark: #4A4AC7;
+            --color-primary-light: #7C7BE8;
+            --color-secondary: #9333EA;
+            --color-accent: #F59E0B;
+        }
+
+        [data-theme="blue"] {
+            --color-primary: #3B82F6;
+            --color-primary-dark: #2563EB;
+            --color-primary-light: #60A5FA;
+            --color-secondary: #1D4ED8;
+            --color-accent: #10B981;
+        }
+
+        [data-theme="green"] {
+            --color-primary: #10B981;
+            --color-primary-dark: #059669;
+            --color-primary-light: #34D399;
+            --color-secondary: #065F46;
+            --color-accent: #F59E0B;
+        }
+
+        [data-theme="orange"] {
+            --color-primary: #F97316;
+            --color-primary-dark: #EA580C;
+            --color-primary-light: #FB923C;
+            --color-secondary: #C2410C;
+            --color-accent: #8B5CF6;
+        }
+
+        [data-theme="red"] {
+            --color-primary: #EF4444;
+            --color-primary-dark: #DC2626;
+            --color-primary-light: #F87171;
+            --color-secondary: #B91C1C;
+            --color-accent: #3B82F6;
+        }
+
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            color: white;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid rgba(255,255,255,0.3);
+            border-top: 5px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+        }
+
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            backdrop-filter: blur(4px);
+        }
+
+        .modal.active {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .modal-content {
+            animation: scaleIn 0.3s ease-out;
+        }
+
+        .theme-transition {
+            transition: all 0.3s ease-in-out;
+        }
+
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .floating-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+        }
+
+        .floating-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1001;
+            animation: slideUp 0.3s ease-out;
+        }
+
+        .search-suggestions {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.5rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            z-index: 10;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .dark .search-suggestions {
+            background: #374151;
+            border-color: #4b5563;
+        }
+
+        .suggestion-item {
+            padding: 0.75rem 1rem;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .suggestion-item:hover {
+            background-color: #f3f4f6;
+        }
+
+        .dark .suggestion-item:hover {
+            background-color: #4b5563;
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 0.5rem;
+            left: 0.5rem;
+            z-index: 10;
+        }
+
+        .quick-actions {
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .card-hover:hover .quick-actions {
+            opacity: 1;
+        }
+
+        .product-image {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            transition: transform 0.3s ease;
+        }
+
+        .card-hover:hover .product-image img {
+            transform: scale(1.05);
+        }
+
+        .mobile-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            border-top: 1px solid #e5e7eb;
+            z-index: 50;
+            padding: 0.5rem;
+        }
+
+        .dark .mobile-nav {
+            background: #1f2937;
+            border-color: #374151;
+        }
+
+        @media (min-width: 768px) {
+            .mobile-nav {
+                display: none;
+            }
+        }
+
+        .notification {
+            animation: slideUp 0.3s ease-out forwards;
+        }
+
+        .notification.removing {
+            animation: slideUp 0.3s ease-out reverse forwards;
+        }
+
+        .theme-option {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 3px solid transparent;
+        }
+
+        .theme-option:hover {
+            transform: scale(1.1);
+        }
+
+        .theme-option.active {
+            border-color: white;
+            box-shadow: 0 0 0 2px var(--color-primary);
+        }
+
+        .skeleton {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        .skeleton-bg {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+
+        .dark .skeleton-bg {
+            background: linear-gradient(90deg, #374151 25%, #4b5563 50%, #374151 75%);
+            background-size: 200% 100%;
+        }
+
+        .compare-floating {
+            position: fixed;
+            bottom: 80px;
+            right: 20px;
+            z-index: 99;
+        }
+
+        .compare-item {
+            animation: bounceSubtle 0.6s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-white dark:bg-gray-900 theme-transition">
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="loading-screen">
+        <h1 class="text-3xl font-bold mb-4 animate-bounce-subtle">📱 Kigali Gadgets</h1>
+        <p class="mb-6 animate-pulse-soft">Loading your premium electronics...</p>
+        <div class="spinner"></div>
+        <div class="mt-4 text-center">
+            <p class="animate-pulse-soft">Initializing store...</p>
+            <div class="w-64 bg-white bg-opacity-20 rounded-full h-2 mt-2">
+                <div id="loadingProgress" class="bg-white h-2 rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="bg-white dark:bg-gray-800 shadow-lg sticky top-0 z-50 theme-transition">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <h1 class="text-xl font-bold text-primary">📱 KIGALI GADGETS</h1>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="text-gray-700 dark:text-gray-300 hover:text-primary theme-transition">🏠 Home</a>
+                    <a href="#products" class="text-gray-700 dark:text-gray-300 hover:text-primary theme-transition">📦 Products</a>
+                    <a href="#categories" class="text-gray-700 dark:text-gray-300 hover:text-primary theme-transition">📱 Categories</a>
+                    <div class="relative group">
+                        <button class="text-gray-700 dark:text-gray-300 hover:text-primary theme-transition">🔧 Services</button>
+                        <div class="absolute left-0 mt-2 w-48 bg-white dark:bg-gray-800 rounded-md shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 theme-transition">
+                            <a href="#repair" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 theme-transition">🔧 Repair Service</a>
+                            <a href="#delivery" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 theme-transition">🚚 Fast Delivery</a>
+                            <a href="#warranty" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 theme-transition">🛡️ Warranty</a>
+                        </div>
+                    </div>
+                    <a href="#contact" class="text-gray-700 dark:text-gray-300 hover:text-primary theme-transition">📞 Contact</a>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="relative group">
+                        <button id="themeBtn" class="p-2 text-gray-700 dark:text-gray-300 hover:text-primary theme-transition">🎨</button>
+                        <div id="themeSelector" class="absolute right-0 mt-2 p-4 bg-white dark:bg-gray-800 rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 theme-transition">
+                            <p class="text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">Choose Theme</p>
+                            <div class="flex space-x-2">
+                                <div class="theme-option bg-purple-500" data-theme="default" title="Purple Theme"></div>
+                                <div class="theme-option bg-blue-500" data-theme="blue" title="Blue Theme"></div>
+                                <div class="theme-option bg-green-500" data-theme="green" title="Green Theme"></div>
+                                <div class="theme-option bg-orange-500" data-theme="orange" title="Orange Theme"></div>
+                                <div class="theme-option bg-red-500" data-theme="red" title="Red Theme"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <button id="darkModeBtn" class="p-2 text-gray-700 dark:text-gray-300 hover:text-primary theme-transition">🌙</button>
+                    <button id="cartBtn" class="relative p-2 text-gray-700 dark:text-gray-300 hover:text-primary theme-transition">
+                        🛒 <span id="cartCount" class="absolute -top-1 -right-1 bg-red-500 text-white rounded-full text-xs w-5 h-5 flex items-center justify-center animate-pulse">0</span>
+                    </button>
+                    <button id="wishlistBtn" class="relative p-2 text-gray-700 dark:text-gray-300 hover:text-primary theme-transition">
+                        ❤️ <span id="wishlistCount" class="absolute -top-1 -right-1 bg-pink-500 text-white rounded-full text-xs w-5 h-5 flex items-center justify-center">0</span>
+                    </button>
+                    <button id="loginBtn" class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-primary-dark theme-transition transform hover:scale-105">👤 Login</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Navigation -->
+    <div class="mobile-nav md:hidden">
+        <div class="flex justify-around items-center">
+            <a href="#home" class="flex flex-col items-center text-gray-600 dark:text-gray-400 hover:text-primary theme-transition">
+                <span class="text-xl">🏠</span>
+                <span class="text-xs">Home</span>
+            </a>
+            <a href="#products" class="flex flex-col items-center text-gray-600 dark:text-gray-400 hover:text-primary theme-transition">
+                <span class="text-xl">📦</span>
+                <span class="text-xs">Products</span>
+            </a>
+            <a href="#categories" class="flex flex-col items-center text-gray-600 dark:text-gray-400 hover:text-primary theme-transition">
+                <span class="text-xl">📱</span>
+                <span class="text-xs">Categories</span>
+            </a>
+            <button id="cartBtnMobile" class="flex flex-col items-center text-gray-600 dark:text-gray-400 hover:text-primary theme-transition relative">
+                <span class="text-xl">🛒</span>
+                <span class="text-xs">Cart</span>
+                <span id="cartCountMobile" class="absolute -top-1 -right-1 bg-red-500 text-white rounded-full text-xs w-4 h-4 flex items-center justify-center">0</span>
+            </button>
+            <a href="#contact" class="flex flex-col items-center text-gray-600 dark:text-gray-400 hover:text-primary theme-transition">
+                <span class="text-xl">📞</span>
+                <span class="text-xs">Contact</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="gradient-bg text-white py-20 relative overflow-hidden">
+        <div class="absolute inset-0 glass-effect opacity-20"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+            <h1 class="text-4xl md:text-6xl font-bold mb-6 animate-fade-in">
+                PREMIUM<br>
+                ELECTRONICS<br>
+                IN KIGALI
+            </h1>
+            <p class="text-xl mb-8 animate-slide-up">🔥 Your ultimate destination for cutting-edge smartphones, powerful computers, smart TVs, and innovative gadgets in Rwanda 🚀</p>
+            <div class="flex flex-col md:flex-row justify-center items-center space-y-4 md:space-y-0 md:space-x-4 animate-slide-up">
+                <button onclick="scrollToProducts()" class="bg-white text-primary px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transform hover:scale-105 theme-transition">🛍️ Shop Now</button>
+                <a href="https://wa.me/250794779332" class="border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-primary transform hover:scale-105 theme-transition">💬 Chat with Us</a>
+                <a href="tel:0794779332" class="text-white hover:underline animate-pulse">📞 Call: 0794779332</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Categories -->
+    <section class="py-16 bg-gray-50 dark:bg-gray-800 theme-transition">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="text-center p-6 bg-white dark:bg-gray-700 rounded-xl shadow-lg card-hover cursor-pointer theme-transition group" onclick="filterByCategory('smartphones')">
+                    <div class="text-4xl mb-4 group-hover:animate-bounce-subtle">📱</div>
+                    <h3 class="font-semibold text-gray-800 dark:text-gray-200">Smartphones</h3>
+                    <p class="text-sm text-gray-600 dark:text-gray-400 mt-2">Latest Models</p>
+                </div>
+                <div class="text-center p-6 bg-white dark:bg-gray-700 rounded-xl shadow-lg card-hover cursor-pointer theme-transition group" onclick="filterByCategory('laptops')">
+                    <div class="text-4xl mb-4 group-hover:animate-bounce-subtle">💻</div>
+                    <h3 class="font-semibold text-gray-800 dark:text-gray-200">Laptops</h3>
+                    <p class="text-sm text-gray-600 dark:text-gray-400 mt-2">High Performance</p>
+                </div>
+                <div class="text-center p-6 bg-white dark:bg-gray-700 rounded-xl shadow-lg card-hover cursor-pointer theme-transition group" onclick="filterByCategory('deals')">
+                    <div class="text-4xl mb-4 group-hover:animate-wiggle">🔥</div>
+                    <h3 class="font-semibold text-gray-800 dark:text-gray-200">Hot Deals</h3>
+                    <p class="text-sm text-gray-600 dark:text-gray-400 mt-2">Limited Time</p>
+                </div>
+                <div class="text-center p-6 bg-white dark:bg-gray-700 rounded-xl shadow-lg card-hover cursor-pointer theme-transition group" onclick="filterByCategory('new')">
+                    <div class="text-4xl mb-4 group-hover:animate-bounce-subtle">⭐</div>
+                    <h3 class="font-semibold text-gray-800 dark:text-gray-200">New Arrivals</h3>
+                    <p class="text-sm text-gray-600 dark:text-gray-400 mt-2">Fresh Stock</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-center mb-4 text-gray-800 dark:text-gray-200 animate-fade-in">🔥 Featured Products</h2>
+            <p class="text-center text-gray-600 dark:text-gray-400 mb-8 animate-slide-up">Handpicked premium electronics just for you</p>
+            
+            <div id="featuredProducts" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Featured products will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section id="categories" class="py-16 bg-gray-50 dark:bg-gray-800 theme-transition">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-center mb-4 text-gray-800 dark:text-gray-200">Browse Categories</h2>
+            <p class="text-center text-gray-600 dark:text-gray-400 mb-8">Discover our premium collection of electronics</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-white dark:bg-gray-700 p-6 rounded-xl shadow-lg card-hover cursor-pointer theme-transition group" onclick="filterByCategory('smartphones')">
+                    <div class="text-4xl mb-4 group-hover:animate-bounce-subtle">📱</div>
+                    <h3 class="font-bold text-xl mb-2 text-gray-800 dark:text-gray-200">Smartphones</h3>
+                    <p class="text-gray-600 dark:text-gray-400 mb-2">iPhone, Samsung, Google Pixel</p>
+                    <p class="text-primary font-semibold">50+ Products</p>
+                    <div class="mt-4 h-1 bg-gray-200 dark:bg-gray-600 rounded overflow-hidden">
+                        <div class="h-full bg-primary rounded transition-all duration-1000 group-hover:w-full" style="width: 70%"></div>
+                    </div>
+                </div>
+                <div class="bg-white dark:bg-gray-700 p-6 rounded-xl shadow-lg card-hover cursor-pointer theme-transition group" onclick="filterByCategory('laptops')">
+                    <div class="text-4xl mb-4 group-hover:animate-bounce-subtle">💻</div>
+                    <h3 class="font-bold text-xl mb-2 text-gray-800 dark:text-gray-200">Laptops</h3>
+                    <p class="text-gray-600 dark:text-gray-400 mb-2">HP, Dell, Gaming</p>
+                    <p class="text-primary font-semibold">30+ Products</p>
+                    <div class="mt-4 h-1 bg-gray-200 dark:bg-gray-600 rounded overflow-hidden">
+                        <div class="h-full bg-primary rounded transition-all duration-1000 group-hover:w-full" style="width: 60%"></div>
+                    </div>
+                </div>
+                <div class="bg-white dark:bg-gray-700 p-6 rounded-xl shadow-lg card-hover cursor-pointer theme-transition group" onclick="filterByCategory('tvs')">
+                    <div class="text-4xl mb-4 group-hover:animate-bounce-subtle">📺</div>
+                    <h3 class="font-bold text-xl mb-2 text-gray-800 dark:text-gray-200">Smart TVs</h3>
+                    <p class="text-gray-600 dark:text-gray-400 mb-2">Samsung, LG, Smart features</p>
+                    <p class="text-primary font-semibold">25+ Products</p>
+                    <div class="mt-4 h-1 bg-gray-200 dark:bg-gray-600 rounded overflow-hidden">
+                        <div class="h-full bg-primary rounded transition-all duration-1000 group-hover:w-full" style="width: 50%"></div>
+                    </div>
+                </div>
+                <div class="bg-white dark:bg-gray-700 p-6 rounded-xl shadow-lg card-hover cursor-pointer theme-transition group" onclick="filterByCategory('appliances')">
+                    <div class="text-4xl mb-4 group-hover:animate-bounce-subtle">🏠</div>
+                    <h3 class="font-bold text-xl mb-2 text-gray-800 dark:text-gray-200">Appliances</h3>
+                    <p class="text-gray-600 dark:text-gray-400 mb-2">Kitchen, Home essentials</p>
+                    <p class="text-primary font-semibold">40+ Products</p>
+                    <div class="mt-4 h-1 bg-gray-200 dark:bg-gray-600 rounded overflow-hidden">
+                        <div class="h-full bg-primary rounded transition-all duration-1000 group-hover:w-full" style="width: 80%"></div>
+                    </div>
+                </div>
+                <div class="bg-white dark:bg-gray-700 p-6 rounded-xl shadow-lg card-hover cursor-pointer theme-transition group" onclick="filterByCategory('audio')">
+                    <div class="text-4xl mb-4 group-hover:animate-bounce-subtle">🎧</div>
+                    <h3 class="font-bold text-xl mb-2 text-gray-800 dark:text-gray-200">Audio</h3>
+                    <p class="text-gray-600 dark:text-gray-400 mb-2">Headphones, Speakers</p>
+                    <p class="text-primary font-semibold">35+ Products</p>
+                    <div class="mt-4 h-1 bg-gray-200 dark:bg-gray-600 rounded overflow-hidden">
+                        <div class="h-full bg-primary rounded transition-all duration-1000 group-hover:w-full" style="width: 70%"></div>
+                    </div>
+                </div>
+                <div class="bg-white dark:bg-gray-700 p-6 rounded-xl shadow-lg card-hover cursor-pointer theme-transition group" onclick="filterByCategory('accessories')">
+                    <div class="text-4xl mb-4 group-hover:animate-bounce-subtle">⌚</div>
+                    <h3 class="font-bold text-xl mb-2 text-gray-800 dark:text-gray-200">Accessories</h3>
+                    <p class="text-gray-600 dark:text-gray-400 mb-2">Watches, Cases, Stands</p>
+                    <p class="text-primary font-semibold">60+ Products</p>
+                    <div class="mt-4 h-1 bg-gray-200 dark:bg-gray-600 rounded overflow-hidden">
+                        <div class="h-full bg-primary rounded transition-all duration-1000 group-hover:w-full" style="width: 90%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="py-16 pb-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-center mb-4 text-gray-800 dark:text-gray-200">Our Products</h2>
+            <p class="text-center text-gray-600 dark:text-gray-400 mb-8">Premium electronics with warranty and fast delivery</p>
+            
+            <!-- Enhanced Filters -->
+            <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-lg mb-8 theme-transition">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="relative">
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">🔍 Search</label>
+                        <input type="text" id="searchInput" placeholder="Search Products" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md dark:bg-gray-700 dark:text-white text-base theme-transition">
+                        <div id="searchSuggestions" class="search-suggestions hidden"></div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Brand</label>
+                        <select id="brandFilter" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md dark:bg-gray-700 dark:text-white text-base theme-transition">
+                            <option value="">All Brands</option>
+                            <option value="Apple">iPhone (Apple)</option>
+                            <option value="Samsung">Samsung</option>
+                            <option value="Google">Google Pixel</option>
+                            <option value="HP">HP</option>
+                            <option value="Dell">Dell</option>
+                            <option value="Sony">Sony</option>
+                            <option value="JBL">JBL</option>
+                            <option value="Tecno">Tecno</option>
+                            <option value="Infinix">Infinix</option>
+                            <option value="LG">LG</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Sort By</label>
+                        <select id="sortFilter" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md dark:bg-gray-700 dark:text-white text-base theme-transition">
+                            <option value="name">Name A-Z</option>
+                            <option value="price-low">Price: Low to High</option>
+                            <option value="price-high">Price: High to Low</option>
+                            <option value="rating">Highest Rated</option>
+                            <option value="newest">Newest First</option>
+                            <option value="popular">Most Popular</option>
+                        </select>
+                    </div>
+                    <div class="flex items-end">
+                        <button id="clearFilters" class="w-full px-4 py-2 bg-gray-500 text-white rounded-md hover:bg-gray-600 transform hover:scale-105 theme-transition">🔄 Clear Filters</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Products Grid -->
+            <div id="productsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <!-- Products will be loaded here -->
+            </div>
+
+            <div id="loadingProducts" class="text-center py-8">
+                <div class="spinner mx-auto mb-4"></div>
+                <p class="text-gray-600 dark:text-gray-400">Loading products...</p>
+            </div>
+
+            <!-- No products found -->
+            <div id="noProducts" class="hidden text-center py-12">
+                <div class="text-6xl mb-4">😔</div>
+                <h3 class="text-xl font-bold text-gray-800 dark:text-gray-200 mb-2">No products found</h3>
+                <p class="text-gray-600 dark:text-gray-400 mb-4">Try adjusting your search or filters</p>
+                <button onclick="clearFilters()" class="bg-primary text-white px-6 py-2 rounded-lg hover:bg-primary-dark theme-transition">Clear All Filters</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="py-16 bg-gray-50 dark:bg-gray-800 theme-transition">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-center mb-4 text-gray-800 dark:text-gray-200">Why Choose Kigali Gadgets?</h2>
+            <p class="text-center text-gray-600 dark:text-gray-400 mb-12">Your trusted electronics partner in Rwanda</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="text-center p-6 bg-white dark:bg-gray-700 rounded-xl shadow-lg card-hover theme-transition group">
+                    <div class="text-5xl mb-4 group-hover:animate-bounce-subtle">⚡</div>
+                    <h3 class="font-bold text-xl mb-4 text-gray-800 dark:text-gray-200">Fast Delivery</h3>
+                    <p class="text-gray-600 dark:text-gray-400">Lightning-fast delivery across Kigali and all of Rwanda within 24-48 hours</p>
+                    <div class="mt-4 flex justify-center space-x-2">
+                        <span class="w-2 h-2 bg-primary rounded-full animate-pulse"></span>
+                        <span class="w-2 h-2 bg-primary rounded-full animate-pulse" style="animation-delay: 0.2s"></span>
+                        <span class="w-2 h-2 bg-primary rounded-full animate-pulse" style="animation-delay: 0.4s"></span>
+                    </div>
+                </div>
+                <div class="text-center p-6 bg-white dark:bg-gray-700 rounded-xl shadow-lg card-hover theme-transition group">
+                    <div class="text-5xl mb-4 group-hover:animate-bounce-subtle">🛡️</div>
+                    <h3 class="font-bold text-xl mb-4 text-gray-800 dark:text-gray-200">Warranty Protection</h3>
+                    <p class="text-gray-600 dark:text-gray-400">All products come with comprehensive warranty and after-sales support</p>
+                    <div class="mt-4 flex justify-center space-x-2">
+                        <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
+                        <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse" style="animation-delay: 0.2s"></span>
+                        <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse" style="animation-delay: 0.4s"></span>
+                    </div>
+                </div>
+                <div class="text-center p-6 bg-white dark:bg-gray-700 rounded-xl shadow-lg card-hover theme-transition group">
+                    <div class="text-5xl mb-4 group-hover:animate-bounce-subtle">🎧</div>
+                    <h3 class="font-bold text-xl mb-4 text-gray-800 dark:text-gray-200">24/7 Support</h3>
+                    <p class="text-gray-600 dark:text-gray-400">Round-the-clock customer support via WhatsApp, phone, and in-store</p>
+                    <div class="mt-4 flex justify-center space-x-2">
+                        <span class="w-2 h-2 bg-blue-500 rounded-full animate-pulse"></span>
+                        <span class="w-2 h-2 bg-blue-500 rounded-full animate-pulse" style="animation-delay: 0.2s"></span>
+                        <span class="w-2 h-2 bg-blue-500 rounded-full animate-pulse" style="animation-delay: 0.4s"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="animate-fade-in">
+                    <h3 class="text-xl font-bold mb-4">📱 Kigali Gadgets</h3>
+                    <p class="text-gray-400">Your premier electronics destination in Rwanda. Quality products, competitive prices, exceptional service.</p>
+                    <div class="mt-4 flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white theme-transition">📘</a>
+                        <a href="#" class="text-gray-400 hover:text-white theme-transition">📷</a>
+                        <a href="#" class="text-gray-400 hover:text-white theme-transition">🐦</a>
+                        <a href="#" class="text-gray-400 hover:text-white theme-transition">💬</a>
+                    </div>
+                </div>
+                <div class="animate-slide-up">
+                    <h4 class="font-semibold mb-4">🔗 Quick Links</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#home" class="hover:text-white theme-transition">🏠 Home</a></li>
+                        <li><a href="#products" class="hover:text-white theme-transition">📦 Products</a></li>
+                        <li><a href="#categories" class="hover:text-white theme-transition">📱 Categories</a></li>
+                        <li><a href="#services" class="hover:text-white theme-transition">🔧 Services</a></li>
+                        <li><a href="#contact" class="hover:text-white theme-transition">📞 Contact</a></li>
+                    </ul>
+                </div>
+                <div class="animate-slide-up" style="animation-delay: 0.2s">
+                    <h4 class="font-semibold mb-4">🛍️ Categories</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white theme-transition">📱 Smartphones</a></li>
+                        <li><a href="#" class="hover:text-white theme-transition">💻 Laptops</a></li>
+                        <li><a href="#" class="hover:text-white theme-transition">📺 Smart TVs</a></li>
+                        <li><a href="#" class="hover:text-white theme-transition">🎧 Audio</a></li>
+                        <li><a href="#" class="hover:text-white theme-transition">🏠 Appliances</a></li>
+                    </ul>
+                </div>
+                <div class="animate-slide-up" style="animation-delay: 0.4s">
+                    <h4 class="font-semibold mb-4">📞 Contact Info</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li>+250 794 779 332</li>
+                        <li>WhatsApp Support</li>
+                        <li>Kigali, Rwanda</li>
+                        <li>info@kigaligadgets.rw</li>
+                        <li>Mon-Sat: 8AM-8PM</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>© 2024 Kigali Gadgets. All rights reserved. Made with ❤️ in Rwanda</p>
+                <div class="mt-4 space-x-4">
+                    <a href="#" class="hover:text-white theme-transition">Privacy Policy</a>
+                    <a href="#" class="hover:text-white theme-transition">Terms of Service</a>
+                    <a href="#" class="hover:text-white theme-transition">Return Policy</a>
+                    <a href="#" class="hover:text-white theme-transition">Warranty</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Action Buttons -->
+    <div class="floating-btn bg-primary text-white" id="scrollToTop" style="display: none;">
+        <span class="text-2xl">↑</span>
+    </div>
+
+    <!-- Compare Floating Button -->
+    <div id="compareFloating" class="compare-floating hidden">
+        <button class="bg-blue-500 text-white px-4 py-2 rounded-full shadow-lg hover:bg-blue-600 theme-transition flex items-center space-x-2">
+            <span>📊</span>
+            <span id="compareCount">0</span>
+            <span>Compare</span>
+        </button>
+    </div>
+
+    <!-- Modals -->
+    <!-- Cart Modal -->
+    <div id="cartModal" class="modal">
+        <div class="modal-content bg-white dark:bg-gray-800 rounded-xl p-6 w-full max-w-md mx-4 theme-transition">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-bold text-gray-800 dark:text-gray-200">🛒 Shopping Cart</h3>
+                <button id="closeCart" class="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 theme-transition">✕</button>
+            </div>
+            <div id="cartItems" class="space-y-4 mb-4 max-h-64 overflow-y-auto">
+                <!-- Cart items will be added here -->
+            </div>
+            <div id="emptyCart" class="text-center py-8 hidden">
+                <div class="text-4xl mb-2">🛒</div>
+                <p class="text-gray-600 dark:text-gray-400">Your cart is empty</p>
+                <button onclick="closeModal('cartModal')" class="mt-4 text-primary hover:underline">Continue Shopping</button>
+            </div>
+            <div class="border-t pt-4">
+                <div class="flex justify-between items-center mb-4">
+                    <span class="font-bold text-gray-800 dark:text-gray-200">💰 Total: RWF <span id="cartTotal">0</span></span>
+                </div>
+                <p class="text-sm text-gray-600 dark:text-gray-400 mb-4">Free delivery on orders over RWF 100,000</p>
+                <div class="space-y-2">
+                    <button onclick="orderViaWhatsApp()" class="w-full bg-green-500 text-white py-2 rounded-lg hover:bg-green-600 transform hover:scale-105 theme-transition">💬 Order via WhatsApp</button>
+                    <button class="w-full bg-primary text-white py-2 rounded-lg hover:bg-primary-dark transform hover:scale-105 theme-transition">💳 Proceed to Checkout</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content bg-white dark:bg-gray-800 rounded-xl p-6 w-full max-w-md mx-4 theme-transition">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-bold text-gray-800 dark:text-gray-200">🔐 Admin Login</h3>
+                <button id="closeLogin" class="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 theme-transition">✕</button>
+            </div>
+            <form id="loginForm">
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">👤 Username</label>
+                    <input type="text" id="username" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md dark:bg-gray-700 dark:text-white text-base theme-transition" required>
+                </div>
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">🔒 Password</label>
+                    <input type="password" id="password" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md dark:bg-gray-700 dark:text-white text-base theme-transition" required>
+                </div>
+                <button type="submit" class="w-full bg-primary text-white py-2 rounded-lg hover:bg-primary-dark transform hover:scale-105 theme-transition">🚀 Login to Admin Panel</button>
+            </form>
+            <div id="loginError" class="mt-4 text-red-500 text-sm hidden animate-wiggle">Invalid credentials. Please try again.</div>
+        </div>
+    </div>
+
+    <!-- Product Detail Modal -->
+    <div id="productModal" class="modal">
+        <div class="modal-content bg-white dark:bg-gray-800 rounded-xl p-6 w-full max-w-4xl mx-4 max-h-[90vh] overflow-y-auto theme-transition">
+            <div class="flex justify-between items-center mb-4">
+                <h3 id="productModalTitle" class="text-xl font-bold text-gray-800 dark:text-gray-200"></h3>
+                <button id="closeProduct" class="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 theme-transition">✕</button>
+            </div>
+            <div id="productModalContent" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Product details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick View Modal -->
+    <div id="quickViewModal" class="modal">
+        <div class="modal-content bg-white dark:bg-gray-800 rounded-xl p-6 w-full max-w-2xl mx-4 theme-transition">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-lg font-bold text-gray-800 dark:text-gray-200">👁️ Quick View</h3>
+                <button id="closeQuickView" class="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 theme-transition">✕</button>
+            </div>
+            <div id="quickViewContent">
+                <!-- Quick view content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Theme and dark mode management
+        let currentTheme = localStorage.getItem('theme') || 'default';
+        let isDarkMode = localStorage.getItem('darkMode') === 'true' || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+
+        function initializeTheme() {
+            document.documentElement.setAttribute('data-theme', currentTheme);
+            if (isDarkMode) {
+                document.documentElement.classList.add('dark');
+                document.getElementById('darkModeBtn').textContent = '☀️';
+            } else {
+                document.documentElement.classList.remove('dark');
+                document.getElementById('darkModeBtn').textContent = '🌙';
+            }
+            updateActiveTheme();
+        }
+
+        function updateActiveTheme() {
+            document.querySelectorAll('.theme-option').forEach(option => {
+                option.classList.remove('active');
+                if (option.dataset.theme === currentTheme) {
+                    option.classList.add('active');
+                }
+            });
+        }
+
+        function setTheme(theme) {
+            currentTheme = theme;
+            document.documentElement.setAttribute('data-theme', theme);
+            localStorage.setItem('theme', theme);
+            updateActiveTheme();
+            showNotification(`Theme changed to ${theme}`, 'success');
+        }
+
+        function toggleDarkMode() {
+            isDarkMode = !isDarkMode;
+            if (isDarkMode) {
+                document.documentElement.classList.add('dark');
+                document.getElementById('darkModeBtn').textContent = '☀️';
+            } else {
+                document.documentElement.classList.remove('dark');
+                document.getElementById('darkModeBtn').textContent = '🌙';
+            }
+            localStorage.setItem('darkMode', isDarkMode);
+        }
+
+        // Sample products data with Unsplash images
+        const products = [
+            // Smartphones
+            {
+                id: 1,
+                name: "iPhone 15 Pro Max",
+                brand: "Apple",
+                category: "smartphones",
+                price: 1890000,
+                originalPrice: 2100000,
+                image: "https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=400&h=400&fit=crop",
+                rating: 4.9,
+                inStock: true,
+                isNew: true,
+                isDeal: true,
+                description: "Latest iPhone with titanium design and A17 Pro chip. Features advanced camera system, Action Button, and USB-C connectivity.",
+                specs: ["A17 Pro chip", "6.7-inch display", "48MP camera", "USB-C", "Titanium design"]
+            },
+            {
+                id: 2,
+                name: "Samsung Galaxy S24 Ultra",
+                brand: "Samsung",
+                category: "smartphones",
+                price: 1650000,
+                originalPrice: 1800000,
+                image: "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=400&h=400&fit=crop",
+                rating: 4.8,
+                inStock: true,
+                isNew: true,
+                isDeal: true,
+                description: "Flagship Samsung with S Pen and 200MP camera. AI-powered photography and enhanced productivity features.",
+                specs: ["Snapdragon 8 Gen 3", "6.8-inch AMOLED", "200MP camera", "S Pen included", "5000mAh battery"]
+            },
+            {
+                id: 3,
+                name: "Google Pixel 8 Pro",
+                brand: "Google",
+                category: "smartphones",
+                price: 1200000,
+                originalPrice: 1350000,
+                image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&h=400&fit=crop",
+                rating: 4.7,
+                inStock: true,
+                isNew: true,
+                isDeal: false,
+                description: "Pure Android experience with AI photography. Google Tensor G3 chip and exclusive AI features.",
+                specs: ["Tensor G3 chip", "6.7-inch LTPO OLED", "50MP main camera", "Magic Eraser", "7 years updates"]
+            },
+            {
+                id: 4,
+                name: "Tecno Phantom V Fold",
+                brand: "Tecno",
+                category: "smartphones",
+                price: 890000,
+                originalPrice: 990000,
+                image: "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=400&h=400&fit=crop",
+                rating: 4.5,
+                inStock: true,
+                isNew: false,
+                isDeal: true,
+                description: "Affordable foldable smartphone with premium features. Large inner display and versatile camera system.",
+                specs: ["MediaTek Dimensity", "7.85-inch foldable", "50MP camera", "5000mAh battery", "120Hz display"]
+            },
+            {
+                id: 5,
+                name: "Infinix Zero 30 5G",
+                brand: "Infinix",
+                category: "smartphones",
+                price: 450000,
+                originalPrice: 500000,
+                image: "https://images.unsplash.com/photo-1567581935884-3349723552ca?w=400&h=400&fit=crop",
+                rating: 4.3,
+                inStock: true,
+                isNew: false,
+                isDeal: true,
+                description: "Mid-range 5G smartphone with excellent camera performance and fast charging capabilities.",
+                specs: ["MediaTek Dimensity", "6.78-inch AMOLED", "108MP camera", "68W fast charging", "5000mAh battery"]
+            },
+
+            // Laptops
+            {
+                id: 6,
+                name: "HP Pavilion 15",
+                brand: "HP",
+                category: "laptops",
+                price: 850000,
+                originalPrice: 950000,
+                image: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=400&h=400&fit=crop",
+                rating: 4.4,
+                inStock: true,
+                isNew: false,
+                isDeal: true,
+                description: "Reliable everyday laptop with Intel Core i5 processor. Perfect for work, study, and entertainment.",
+                specs: ["Intel Core i5", "8GB RAM", "512GB SSD", "15.6-inch display", "Windows 11"]
+            },
+            {
+                id: 7,
+                name: "HP Spectre x360",
+                brand: "HP",
+                category: "laptops",
+                price: 1450000,
+                originalPrice: 1600000,
+                image: "https://images.unsplash.com/photo-1542393545-10f5cde2c810?w=400&h=400&fit=crop",
+                rating: 4.8,
+                inStock: true,
+                isNew: true,
+                isDeal: false,
+                description: "Premium 2-in-1 convertible laptop with touch screen. Ultra-portable design with long battery life.",
+                specs: ["Intel Core i7", "16GB RAM", "1TB SSD", "13.5-inch touchscreen", "360° hinge"]
+            },
+            {
+                id: 8,
+                name: "Dell XPS 13",
+                brand: "Dell",
+                category: "laptops",
+                price: 1200000,
+                originalPrice: 1350000,
+                image: "https://images.unsplash.com/photo-1593642632823-8f785ba67e45?w=400&h=400&fit=crop",
+                rating: 4.7,
+                inStock: true,
+                isNew: true,
+                isDeal: true,
+                description: "Ultra-portable laptop with InfinityEdge display. Compact design with powerful performance.",
+                specs: ["Intel Core i7", "16GB RAM", "512GB SSD", "13.4-inch InfinityEdge", "Premium build"]
+            },
+            {
+                id: 9,
+                name: "Dell Gaming G15",
+                brand: "Dell",
+                category: "laptops",
+                price: 1100000,
+                originalPrice: 1250000,
+                image: "https://images.unsplash.com/photo-1603302576837-37561b2e2302?w=400&h=400&fit=crop",
+                rating: 4.6,
+                inStock: true,
+                isNew: false,
+                isDeal: true,
+                description: "Gaming laptop with RTX graphics and RGB keyboard. High refresh rate display for smooth gaming.",
+                specs: ["Intel Core i7", "16GB RAM", "512GB SSD", "RTX 3060", "144Hz display"]
+            },
+            {
+                id: 10,
+                name: "HP Omen 16",
+                brand: "HP",
+                category: "laptops",
+                price: 1350000,
+                originalPrice: 1500000,
+                image: "https://images.unsplash.com/photo-1625842268584-8f3296236761?w=400&h=400&fit=crop",
+                rating: 4.7,
+                inStock: true,
+                isNew: true,
+                isDeal: false,
+                description: "High-performance gaming laptop with AMD Ryzen processor. Advanced cooling system for sustained performance.",
+                specs: ["AMD Ryzen 7", "16GB RAM", "1TB SSD", "RTX 4060", "16.1-inch QHD"]
+            },
+
+            // Smart TVs
+            {
+                id: 11,
+                name: "Samsung 65\" QLED 4K",
+                brand: "Samsung",
+                category: "tvs",
+                price: 1800000,
+                originalPrice: 2000000,
+                image: "https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=400&h=400&fit=crop",
+                rating: 4.8,
+                inStock: true,
+                isNew: true,
+                isDeal: true,
+                description: "Quantum Dot technology with HDR10+ support. Smart TV with Tizen OS and voice control.",
+                specs: ["65-inch QLED", "4K resolution", "HDR10+", "Tizen OS", "Voice control"]
+            },
+            {
+                id: 12,
+                name: "LG 55\" OLED C3",
+                brand: "LG",
+                category: "tvs",
+                price: 1650000,
+                originalPrice: 1800000,
+                image: "https://images.unsplash.com/photo-1574944985070-8f3ebc6b79d2?w=400&h=400&fit=crop",
+                rating: 4.9,
+                inStock: true,
+                isNew: true,
+                isDeal: false,
+                description: "Self-lit OLED with perfect blacks and gaming features. AI processor for enhanced picture quality.",
+                specs: ["55-inch OLED", "4K resolution", "Dolby Vision", "webOS", "Gaming features"]
+            },
+            {
+                id: 13,
+                name: "Sony Bravia X85K 75\"",
+                brand: "Sony",
+                category: "tvs",
+                price: 2200000,
+                originalPrice: 2500000,
+                image: "https://images.unsplash.com/photo-1567690187548-f07b1d7bf5a9?w=400&h=400&fit=crop",
+                rating: 4.7,
+                inStock: true,
+                isNew: false,
+                isDeal: true,
+                description: "4K LED with Google TV and XR processor. Enhanced picture processing and smart features.",
+                specs: ["75-inch LED", "4K resolution", "XR processor", "Google TV", "Dolby Atmos"]
+            },
+
+            // Audio
+            {
+                id: 14,
+                name: "Sony WH-1000XM5",
+                brand: "Sony",
+                category: "audio",
+                price: 380000,
+                originalPrice: 420000,
+                image: "https://images.unsplash.com/photo-1484704849700-f032a568e944?w=400&h=400&fit=crop",
+                rating: 4.8,
+                inStock: true,
+                isNew: true,
+                isDeal: true,
+                description: "Industry-leading noise canceling headphones with premium sound quality and long battery life.",
+                specs: ["Active noise canceling", "30-hour battery", "Quick charge", "Multipoint connection", "Premium sound"]
+            },
+            {
+                id: 15,
+                name: "JBL Charge 5",
+                brand: "JBL",
+                category: "audio",
+                price: 180000,
+                originalPrice: 200000,
+                image: "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=400&h=400&fit=crop",
+                rating: 4.6,
+                inStock: true,
+                isNew: false,
+                isDeal: true,
+                description: "Portable Bluetooth speaker with power bank functionality. Waterproof design for outdoor use.",
+                specs: ["20-hour playtime", "Waterproof IP67", "Power bank", "JBL Pro Sound", "Portable design"]
+            },
+            {
+                id: 16,
+                name: "JBL Flip 6",
+                brand: "JBL",
+                category: "audio",
+                price: 120000,
+                originalPrice: 140000,
+                image: "https://images.unsplash.com/photo-1572536147248-ac59a8abfa4b?w=400&h=400&fit=crop",
+                rating: 4.5,
+                inStock: true,
+                isNew: false,
+                isDeal: true,
+                description: "Compact waterproof Bluetooth speaker with bold sound. Perfect for any adventure.",
+                specs: ["12-hour playtime", "Waterproof IP67", "Wireless stereo", "Eco-friendly packaging", "Compact size"]
+            },
+
+            // Appliances
+            {
+                id: 17,
+                name: "Samsung French Door Fridge",
+                brand: "Samsung",
+                category: "appliances",
+                price: 1200000,
+                originalPrice: 1400000,
+                image: "https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?w=400&h=400&fit=crop",
+                rating: 4.7,
+                inStock: true,
+                isNew: true,
+                isDeal: true,
+                description: "Smart refrigerator with Family Hub technology. TouchScreen display and smart connectivity features.",
+                specs: ["French door design", "Family Hub", "WiFi connectivity", "FlexZone drawer", "Energy efficient"]
+            },
+            {
+                id: 18,
+                name: "LG Washing Machine",
+                brand: "LG",
+                category: "appliances",
+                price: 650000,
+                originalPrice: 750000,
+                image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=400&fit=crop",
+                rating: 4.5,
+                inStock: true,
+                isNew: false,
+                isDeal: true,
+                description: "Front-load washer with AI DD technology. Intelligent fabric care and energy efficiency.",
+                specs: ["AI DD technology", "Steam care", "TurboWash", "Smart diagnosis", "Energy Star"]
+            },
+
+            // Accessories
+            {
+                id: 19,
+                name: "Apple Watch Series 9",
+                brand: "Apple",
+                category: "accessories",
+                price: 450000,
+                originalPrice: 500000,
+                image: "https://images.unsplash.com/photo-1551816230-ef5deaed4a26?w=400&h=400&fit=crop",
+                rating: 4.8,
+                inStock: true,
+                isNew: true,
+                isDeal: false,
+                description: "Advanced smartwatch with health monitoring, fitness tracking, and seamless iPhone integration.",
+                specs: ["S9 chip", "Always-On display", "Health monitoring", "Fitness tracking", "Water resistant"]
+            },
+            {
+                id: 20,
+                name: "Samsung Galaxy Buds Pro",
+                brand: "Samsung",
+                category: "accessories",
+                price: 180000,
+                originalPrice: 220000,
+                image: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=400&h=400&fit=crop",
+                rating: 4.6,
+                inStock: true,
+                isNew: false,
+                isDeal: true,
+                description: "True wireless earbuds with Active Noise Cancellation and premium sound quality.",
+                specs: ["Active noise canceling", "8-hour battery", "Wireless charging", "Water resistant", "Premium sound"]
+            }
+        ];
+
+        let cart = [];
+        let wishlist = [];
+        let compareList = [];
+        let filteredProducts = [...products];
+        let recentlyViewed = [];
+
+        // Initialize the app
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeTheme();
+            
+            // Simulate loading progress
+            const progressBar = document.getElementById('loadingProgress');
+            let progress = 0;
+            const progressInterval = setInterval(() => {
+                progress += Math.random() * 30;
+                if (progress >= 100) {
+                    progress = 100;
+                    clearInterval(progressInterval);
+                    setTimeout(() => {
+                        document.getElementById('loadingScreen').style.display = 'none';
+                        document.body.style.overflow = 'auto';
+                    }, 500);
+                }
+                progressBar.style.width = progress + '%';
+            }, 300);
+
+            setTimeout(() => {
+                loadFeaturedProducts();
+                loadAllProducts();
+                setupEventListeners();
+                loadStoredData();
+            }, 1000);
+        });
+
+        function loadStoredData() {
+            const storedCart = localStorage.getItem('cart');
+            const storedWishlist = localStorage.getItem('wishlist');
+            const storedRecentlyViewed = localStorage.getItem('recentlyViewed');
+
+            if (storedCart) cart = JSON.parse(storedCart);
+            if (storedWishlist) wishlist = JSON.parse(storedWishlist);
+            if (storedRecentlyViewed) recentlyViewed = JSON.parse(storedRecentlyViewed);
+
+            updateCartUI();
+            updateWishlistUI();
+        }
+
+        function saveToStorage() {
+            localStorage.setItem('cart', JSON.stringify(cart));
+            localStorage.setItem('wishlist', JSON.stringify(wishlist));
+            localStorage.setItem('recentlyViewed', JSON.stringify(recentlyViewed));
+        }
+
+        function setupEventListeners() {
+            // Theme controls
+            document.getElementById('darkModeBtn').addEventListener('click', toggleDarkMode);
+            document.querySelectorAll('.theme-option').forEach(option => {
+                option.addEventListener('click', () => setTheme(option.dataset.theme));
+            });
+
+            // Search and filters
+            document.getElementById('searchInput').addEventListener('input', handleSearch);
+            document.getElementById('brandFilter').addEventListener('change', filterProducts);
+            document.getElementById('sortFilter').addEventListener('change', filterProducts);
+            document.getElementById('clearFilters').addEventListener('click', clearFilters);
+
+            // Modal controls
+            document.getElementById('cartBtn').addEventListener('click', () => openModal('cartModal'));
+            document.getElementById('cartBtnMobile').addEventListener('click', () => openModal('cartModal'));
+            document.getElementById('loginBtn').addEventListener('click', () => openModal('loginModal'));
+            
+            document.getElementById('closeCart').addEventListener('click', () => closeModal('cartModal'));
+            document.getElementById('closeLogin').addEventListener('click', () => closeModal('loginModal'));
+            document.getElementById('closeProduct').addEventListener('click', () => closeModal('productModal'));
+            document.getElementById('closeQuickView').addEventListener('click', () => closeModal('quickViewModal'));
+
+            // Login form
+            document.getElementById('loginForm').addEventListener('submit', handleLogin);
+
+            // Scroll to top button
+            const scrollButton = document.getElementById('scrollToTop');
+            window.addEventListener('scroll', () => {
+                if (window.pageYOffset > 300) {
+                    scrollButton.style.display = 'flex';
+                } else {
+                    scrollButton.style.display = 'none';
+                }
+            });
+            scrollButton.addEventListener('click', scrollToTop);
+
+            // Close modals when clicking outside
+            document.querySelectorAll('.modal').forEach(modal => {
+                modal.addEventListener('click', (e) => {
+                    if (e.target === modal) {
+                        closeModal(modal.id);
+                    }
+                });
+            });
+        }
+
+        function handleSearch() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const suggestions = document.getElementById('searchSuggestions');
+            
+            if (searchTerm.length >= 2) {
+                const filteredSuggestions = products
+                    .filter(product => 
+                        product.name.toLowerCase().includes(searchTerm) || 
+                        product.brand.toLowerCase().includes(searchTerm) ||
+                        product.category.toLowerCase().includes(searchTerm)
+                    )
+                    .slice(0, 5);
+
+                if (filteredSuggestions.length > 0) {
+                    suggestions.innerHTML = filteredSuggestions
+                        .map(product => `
+                            <div class="suggestion-item flex items-center space-x-3" onclick="selectSuggestion('${product.name}')">
+                                <img src="${product.image}" alt="${product.name}" class="w-8 h-8 object-cover rounded">
+                                <div>
+                                    <div class="font-medium text-gray-800 dark:text-gray-200">${product.name}</div>
+                                    <div class="text-sm text-gray-600 dark:text-gray-400">${product.brand}</div>
+                                </div>
+                            </div>
+                        `).join('');
+                    suggestions.classList.remove('hidden');
+                } else {
+                    suggestions.classList.add('hidden');
+                }
+            } else {
+                suggestions.classList.add('hidden');
+            }
+            
+            // Delay filtering to improve performance
+            clearTimeout(this.searchTimeout);
+            this.searchTimeout = setTimeout(filterProducts, 300);
+        }
+
+        function selectSuggestion(productName) {
+            document.getElementById('searchInput').value = productName;
+            document.getElementById('searchSuggestions').classList.add('hidden');
+            filterProducts();
+        }
+
+        function loadFeaturedProducts() {
+            const featured = products.filter(p => p.isDeal || p.isNew).slice(0, 4);
+            const container = document.getElementById('featuredProducts');
+            container.innerHTML = featured.map(product => createProductCard(product)).join('');
+        }
+
+        function loadAllProducts() {
+            setTimeout(() => {
+                document.getElementById('loadingProducts').style.display = 'none';
+                renderProducts();
+            }, 1000);
+        }
+
+        function createProductCard(product) {
+            const discountPercent = product.originalPrice ? Math.round((1 - product.price / product.originalPrice) * 100) : 0;
+            const isInWishlist = wishlist.some(item => item.id === product.id);
+            const isInCompare = compareList.some(item => item.id === product.id);
+            
+            return `
+                <div class="bg-white dark:bg-gray-700 rounded-xl shadow-lg overflow-hidden card-hover theme-transition group" onclick="openProductDetail(${product.id})">
+                    <div class="relative product-image">
+                        <img src="${product.image}" alt="${product.name}" class="w-full h-48 object-cover">
+                        <div class="product-badge flex flex-col space-y-1">
+                            ${product.isNew ? '<span class="bg-green-500 text-white px-2 py-1 rounded text-xs font-medium animate-pulse">NEW</span>' : ''}
+                            ${product.isDeal ? `<span class="bg-red-500 text-white px-2 py-1 rounded text-xs font-medium animate-pulse">-${discountPercent}%</span>` : ''}
+                            ${!product.inStock ? '<span class="bg-gray-500 text-white px-2 py-1 rounded text-xs font-medium">OUT OF STOCK</span>' : ''}
+                        </div>
+                        <div class="quick-actions">
+                            <button onclick="event.stopPropagation(); toggleWishlist(${product.id})" class="p-2 bg-white dark:bg-gray-800 rounded-full shadow-lg hover:bg-gray-100 dark:hover:bg-gray-700 theme-transition ${isInWishlist ? 'text-red-500' : 'text-gray-600'}">
+                                ${isInWishlist ? '❤️' : '🤍'}
+                            </button>
+                            <button onclick="event.stopPropagation(); openQuickView(${product.id})" class="p-2 bg-white dark:bg-gray-800 rounded-full shadow-lg hover:bg-gray-100 dark:hover:bg-gray-700 theme-transition text-gray-600 dark:text-gray-400">
+                                👁️
+                            </button>
+                            <button onclick="event.stopPropagation(); toggleCompare(${product.id})" class="p-2 bg-white dark:bg-gray-800 rounded-full shadow-lg hover:bg-gray-100 dark:hover:bg-gray-700 theme-transition ${isInCompare ? 'text-blue-500' : 'text-gray-600'}">
+                                📊
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <div class="flex items-center mb-2">
+                            <div class="flex text-yellow-400">
+                                ${Array.from({length: 5}, (_, i) => i < Math.floor(product.rating) ? '★' : '☆').join('')}
+                            </div>
+                            <span class="text-gray-400 ml-1 text-sm">(${product.rating})</span>
+                        </div>
+                        <h3 class="font-semibold text-gray-800 dark:text-gray-200 mb-2 line-clamp-2">${product.name}</h3>
+                        <p class="text-sm text-gray-600 dark:text-gray-400 mb-2">${product.brand}</p>
+                        <div class="flex items-center justify-between mb-4">
+                            <div>
+                                <span class="text-xl font-bold text-primary">RWF ${product.price.toLocaleString()}</span>
+                                ${product.originalPrice ? `<span class="text-sm text-gray-400 line-through ml-2">RWF ${product.originalPrice.toLocaleString()}</span>` : ''}
+                            </div>
+                        </div>
+                        <button onclick="event.stopPropagation(); addToCart(${product.id})" class="w-full bg-primary text-white py-2 rounded-lg hover:bg-primary-dark transform hover:scale-105 theme-transition ${!product.inStock ? 'opacity-50 cursor-not-allowed' : ''}" ${!product.inStock ? 'disabled' : ''}>
+                            ${product.inStock ? '🛒 Add to Cart' : '❌ Out of Stock'}
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderProducts() {
+            const container = document.getElementById('productsGrid');
+            const noProductsDiv = document.getElementById('noProducts');
+            
+            if (filteredProducts.length === 0) {
+                container.innerHTML = '';
+                noProductsDiv.classList.remove('hidden');
+            } else {
+                noProductsDiv.classList.add('hidden');
+                container.innerHTML = filteredProducts.map(product => createProductCard(product)).join('');
+            }
+        }
+
+        function filterProducts() {
+            const search = document.getElementById('searchInput').value.toLowerCase();
+            const brand = document.getElementById('brandFilter').value;
+            const sort = document.getElementById('sortFilter').value;
+
+            filteredProducts = products.filter(product => {
+                const matchesSearch = product.name.toLowerCase().includes(search) || 
+                                    product.brand.toLowerCase().includes(search) ||
+                                    product.category.toLowerCase().includes(search);
+                const matchesBrand = !brand || product.brand === brand;
+                
+                return matchesSearch && matchesBrand;
+            });
+
+            // Sort products
+            switch(sort) {
+                case 'price-low':
+                    filteredProducts.sort((a, b) => a.price - b.price);
+                    break;
+                case 'price-high':
+                    filteredProducts.sort((a, b) => b.price - a.price);
+                    break;
+                case 'rating':
+                    filteredProducts.sort((a, b) => b.rating - a.rating);
+                    break;
+                case 'newest':
+                    filteredProducts.sort((a, b) => b.isNew - a.isNew);
+                    break;
+                case 'popular':
+                    filteredProducts.sort((a, b) => b.rating - a.rating);
+                    break;
+                default:
+                    filteredProducts.sort((a, b) => a.name.localeCompare(b.name));
+            }
+
+            renderProducts();
+        }
+
+        function filterByCategory(category) {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('brandFilter').value = '';
+            
+            if (category === 'deals') {
+                filteredProducts = products.filter(p => p.isDeal);
+            } else if (category === 'new') {
+                filteredProducts = products.filter(p => p.isNew);
+            } else {
+                filteredProducts = products.filter(p => p.category === category);
+            }
+            
+            renderProducts();
+            scrollToProducts();
+        }
+
+        function clearFilters() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('brandFilter').value = '';
+            document.getElementById('sortFilter').value = 'name';
+            document.getElementById('searchSuggestions').classList.add('hidden');
+            filteredProducts = [...products];
+            renderProducts();
+        }
+
+        function scrollToProducts() {
+            document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product.inStock) return;
+            
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+            
+            updateCartUI();
+            saveToStorage();
+            showNotification(`${product.name} added to cart!`, 'success');
+        }
+
+        function toggleWishlist(productId) {
+            const product = products.find(p => p.id === productId);
+            const index = wishlist.findIndex(item => item.id === productId);
+            
+            if (index > -1) {
+                wishlist.splice(index, 1);
+                showNotification(`${product.name} removed from wishlist`, 'info');
+            } else {
+                wishlist.push(product);
+                showNotification(`${product.name} added to wishlist!`, 'success');
+            }
+            
+            updateWishlistUI();
+            saveToStorage();
+            renderProducts(); // Re-render to update heart icons
+        }
+
+        function toggleCompare(productId) {
+            const product = products.find(p => p.id === productId);
+            const index = compareList.findIndex(item => item.id === productId);
+            
+            if (index > -1) {
+                compareList.splice(index, 1);
+                showNotification(`${product.name} removed from comparison`, 'info');
+            } else {
+                if (compareList.length >= 3) {
+                    showNotification('You can only compare up to 3 products', 'warning');
+                    return;
+                }
+                compareList.push(product);
+                showNotification(`${product.name} added to comparison`, 'success');
+            }
+            
+            updateCompareUI();
+            renderProducts(); // Re-render to update compare icons
+        }
+
+        function updateCartUI() {
+            const cartCount = cart.reduce((total, item) => total + item.quantity, 0);
+            const cartTotal = cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+            
+            document.getElementById('cartCount').textContent = cartCount;
+            document.getElementById('cartCountMobile').textContent = cartCount;
+            document.getElementById('cartTotal').textContent = cartTotal.toLocaleString();
+            
+            const cartItems = document.getElementById('cartItems');
+            const emptyCart = document.getElementById('emptyCart');
+            
+            if (cart.length === 0) {
+                cartItems.style.display = 'none';
+                emptyCart.classList.remove('hidden');
+            } else {
+                cartItems.style.display = 'block';
+                emptyCart.classList.add('hidden');
+                
+                cartItems.innerHTML = cart.map(item => `
+                    <div class="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-700 rounded theme-transition">
+                        <div class="flex items-center space-x-3">
+                            <img src="${item.image}" alt="${item.name}" class="w-12 h-12 object-cover rounded">
+                            <div>
+                                <h4 class="font-medium text-gray-800 dark:text-gray-200">${item.name}</h4>
+                                <p class="text-sm text-gray-600 dark:text-gray-400">RWF ${item.price.toLocaleString()}</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <button onclick="updateCartQuantity(${item.id}, ${item.quantity - 1})" class="w-8 h-8 flex items-center justify-center bg-gray-300 dark:bg-gray-600 rounded hover:bg-gray-400 dark:hover:bg-gray-500 theme-transition">-</button>
+                            <span class="text-gray-800 dark:text-gray-200 min-w-[20px] text-center">${item.quantity}</span>
+                            <button onclick="updateCartQuantity(${item.id}, ${item.quantity + 1})" class="w-8 h-8 flex items-center justify-center bg-gray-300 dark:bg-gray-600 rounded hover:bg-gray-400 dark:hover:bg-gray-500 theme-transition">+</button>
+                            <button onclick="removeFromCart(${item.id})" class="w-8 h-8 flex items-center justify-center bg-red-500 text-white rounded hover:bg-red-600 theme-transition ml-2">✕</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function updateWishlistUI() {
+            document.getElementById('wishlistCount').textContent = wishlist.length;
+        }
+
+        function updateCompareUI() {
+            const compareFloating = document.getElementById('compareFloating');
+            const compareCount = document.getElementById('compareCount');
+            
+            if (compareList.length > 0) {
+                compareFloating.classList.remove('hidden');
+                compareCount.textContent = compareList.length;
+            } else {
+                compareFloating.classList.add('hidden');
+            }
+        }
+
+        function updateCartQuantity(productId, newQuantity) {
+            if (newQuantity <= 0) {
+                removeFromCart(productId);
+                return;
+            }
+            
+            const item = cart.find(item => item.id === productId);
+            if (item) {
+                item.quantity = newQuantity;
+                updateCartUI();
+                saveToStorage();
+            }
+        }
+
+        function removeFromCart(productId) {
+            const product = cart.find(item => item.id === productId);
+            cart = cart.filter(item => item.id !== productId);
+            updateCartUI();
+            saveToStorage();
+            showNotification(`${product.name} removed from cart`, 'info');
+        }
+
+        function orderViaWhatsApp() {
+            if (cart.length === 0) return;
+            
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            let message = "Hello! I'd like to order the following items from Kigali Gadgets:\n\n";
+            
+            cart.forEach(item => {
+                message += `• ${item.name} (${item.quantity}x) - RWF ${(item.price * item.quantity).toLocaleString()}\n`;
+            });
+            
+            message += `\nTotal: RWF ${total.toLocaleString()}\n\nPlease confirm availability and delivery details. Thank you!`;
+            
+            const whatsappUrl = `https://wa.me/250794779332?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+        }
+
+        function addToRecentlyViewed(product) {
+            // Remove if already exists
+            recentlyViewed = recentlyViewed.filter(item => item.id !== product.id);
+            // Add to beginning
+            recentlyViewed.unshift(product);
+            // Keep only last 10
+            recentlyViewed = recentlyViewed.slice(0, 10);
+            saveToStorage();
+        }
+
+        function openProductDetail(productId) {
+            const product = products.find(p => p.id === productId);
+            addToRecentlyViewed(product);
+            
+            const modal = document.getElementById('productModal');
+            const title = document.getElementById('productModalTitle');
+            const content = document.getElementById('productModalContent');
+            
+            title.textContent = product.name;
+            
+            const discountPercent = product.originalPrice ? Math.round((1 - product.price / product.originalPrice) * 100) : 0;
+            const isInWishlist = wishlist.some(item => item.id === product.id);
+            
+            content.innerHTML = `
+                <div>
+                    <img src="${product.image}" alt="${product.name}" class="w-full h-64 object-cover rounded-lg mb-4">
+                    ${product.specs ? `
+                        <div class="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg">
+                            <h4 class="font-semibold text-gray-800 dark:text-gray-200 mb-2">Key Features:</h4>
+                            <ul class="text-sm text-gray-600 dark:text-gray-400 space-y-1">
+                                ${product.specs.map(spec => `<li>• ${spec}</li>`).join('')}
+                            </ul>
+                        </div>
+                    ` : ''}
+                </div>
+                <div>
+                    <div class="flex items-center mb-4">
+                        <div class="flex text-yellow-400 text-lg">
+                            ${Array.from({length: 5}, (_, i) => i < Math.floor(product.rating) ? '★' : '☆').join('')}
+                        </div>
+                        <span class="text-gray-400 ml-2">(${product.rating})</span>
+                        ${product.isNew ? '<span class="ml-3 bg-green-500 text-white px-2 py-1 rounded text-xs">NEW</span>' : ''}
+                        ${product.isDeal ? `<span class="ml-2 bg-red-500 text-white px-2 py-1 rounded text-xs">-${discountPercent}% OFF</span>` : ''}
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 dark:text-gray-200 mb-2">${product.name}</h3>
+                    <p class="text-lg text-gray-600 dark:text-gray-400 mb-4">${product.brand}</p>
+                    <p class="text-gray-700 dark:text-gray-300 mb-6">${product.description}</p>
+                    <div class="mb-6">
+                        <span class="text-3xl font-bold text-primary">RWF ${product.price.toLocaleString()}</span>
+                        ${product.originalPrice ? `<span class="text-lg text-gray-400 line-through ml-3">RWF ${product.originalPrice.toLocaleString()}</span>` : ''}
+                    </div>
+                    <div class="flex items-center mb-6">
+                        <span class="text-sm text-gray-600 dark:text-gray-400">Availability: </span>
+                        <span class="ml-2 px-2 py-1 rounded text-sm ${product.inStock ? 'bg-green-100 text-green-800 dark:bg-green-800 dark:text-green-100' : 'bg-red-100 text-red-800 dark:bg-red-800 dark:text-red-100'}">
+                            ${product.inStock ? '✅ In Stock' : '❌ Out of Stock'}
+                        </span>
+                    </div>
+                    <div class="space-y-3">
+                        <button onclick="addToCart(${product.id}); closeModal('productModal')" class="w-full bg-primary text-white py-3 rounded-lg hover:bg-primary-dark transform hover:scale-105 theme-transition ${!product.inStock ? 'opacity-50 cursor-not-allowed' : ''}" ${!product.inStock ? 'disabled' : ''}>
+                            ${product.inStock ? '🛒 Add to Cart' : '❌ Out of Stock'}
+                        </button>
+                        <button onclick="toggleWishlist(${product.id})" class="w-full border border-primary text-primary py-3 rounded-lg hover:bg-primary hover:text-white transform hover:scale-105 theme-transition">
+                            ${isInWishlist ? '💔 Remove from Wishlist' : '❤️ Add to Wishlist'}
+                        </button>
+                        <div class="flex space-x-3">
+                            <button onclick="toggleCompare(${product.id})" class="flex-1 border border-blue-500 text-blue-500 py-2 rounded-lg hover:bg-blue-500 hover:text-white theme-transition">
+                                📊 Compare
+                            </button>
+                            <a href="https://wa.me/250794779332?text=Hi, I'm interested in ${encodeURIComponent(product.name)}" class="flex-1 bg-green-500 text-white py-2 rounded-lg hover:bg-green-600 text-center theme-transition">
+                                💬 WhatsApp
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            openModal('productModal');
+        }
+
+        function openQuickView(productId) {
+            const product = products.find(p => p.id === productId);
+            const content = document.getElementById('quickViewContent');
+            
+            const discountPercent = product.originalPrice ? Math.round((1 - product.price / product.originalPrice) * 100) : 0;
+            
+            content.innerHTML = `
+                <div class="flex flex-col md:flex-row gap-4">
+                    <img src="${product.image}" alt="${product.name}" class="w-full md:w-48 h-48 object-cover rounded-lg">
+                    <div class="flex-1">
+                        <h3 class="text-xl font-bold text-gray-800 dark:text-gray-200 mb-2">${product.name}</h3>
+                        <p class="text-gray-600 dark:text-gray-400 mb-2">${product.brand}</p>
+                        <div class="flex items-center mb-3">
+                            <div class="flex text-yellow-400">
+                                ${Array.from({length: 5}, (_, i) => i < Math.floor(product.rating) ? '★' : '☆').join('')}
+                            </div>
+                            <span class="text-gray-400 ml-1">(${product.rating})</span>
+                        </div>
+                        <p class="text-gray-700 dark:text-gray-300 mb-4">${product.description}</p>
+                        <div class="flex items-center mb-4">
+                            <span class="text-2xl font-bold text-primary">RWF ${product.price.toLocaleString()}</span>
+                            ${product.originalPrice ? `<span class="text-lg text-gray-400 line-through ml-2">RWF ${product.originalPrice.toLocaleString()}</span>` : ''}
+                            ${product.isDeal ? `<span class="ml-3 bg-red-500 text-white px-2 py-1 rounded text-xs">-${discountPercent}%</span>` : ''}
+                        </div>
+                        <div class="flex space-x-3">
+                            <button onclick="addToCart(${product.id}); closeModal('quickViewModal')" class="flex-1 bg-primary text-white py-2 rounded-lg hover:bg-primary-dark theme-transition">
+                                Add to Cart
+                            </button>
+                            <button onclick="openProductDetail(${product.id}); closeModal('quickViewModal')" class="flex-1 border border-primary text-primary py-2 rounded-lg hover:bg-primary hover:text-white theme-transition">
+                                View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            openModal('quickViewModal');
+        }
+
+        function openModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            if (username === 'admin' && password === 'admin123') {
+                closeModal('loginModal');
+                showNotification('Welcome to Admin Panel!', 'success');
+                // Redirect to admin panel or show admin features
+            } else {
+                document.getElementById('loginError').classList.remove('hidden');
+                setTimeout(() => {
+                    document.getElementById('loginError').classList.add('hidden');
+                }, 3000);
+            }
+        }
+
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            const colors = {
+                success: 'bg-green-500',
+                error: 'bg-red-500',
+                warning: 'bg-yellow-500',
+                info: 'bg-blue-500'
+            };
+            
+            notification.className = `toast notification ${colors[type]} text-white px-6 py-3 rounded-lg shadow-lg z-50`;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.classList.add('removing');
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        notification.remove();
+                    }
+                }, 300);
+            }, 3000);
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Auto-hide search suggestions when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('#searchInput') && !e.target.closest('#searchSuggestions')) {
+                document.getElementById('searchSuggestions').classList.add('hidden');
+            }
+        });
+
+        // Dark mode system preference listener
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', event => {
+            if (!localStorage.getItem('darkMode')) {
+                isDarkMode = event.matches;
+                initializeTheme();
+            }
+        });
+    </script>
+</body>
+</html>
